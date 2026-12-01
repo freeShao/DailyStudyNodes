@@ -56,3 +56,35 @@ void RemoveSame(LinkList L, int n) {
     }
     free(s);
 }
+
+
+// 2015
+// 1. 定义两个快慢指针，慢指针初始指向首个结点，快指针初始指向首个的下一个结点。比较两指针的data域内容的绝对值大小，若相同，则快指针后移，慢不动，重复比较，当快指针指向空时，再令慢的next指针指向NULL；若是不同，则慢next指向快指针所指后，两个指针一起后移，重复上述步骤。
+
+// 2. 
+typedef struct LNode {
+    int data; // 数据域
+    struct LNode * link; // 指针域
+}LNode *, LinkList;
+
+// 3. 
+void remove_same(LinkList &L) {
+    if (L==NULL || L->link==NULL || L->link->link == NULL) {return;} // 若无结点或仅有一个结点时无需操作
+
+    LNode * slow = L->link; // 初始化快慢指针
+    LNode * fast = L->link->link;
+
+    while (fast != NULL) {
+        if (abs(fast->data) == abs(slow->data)) { // 若二者数值域绝对值相同，快指针后移
+            fast = fast->link;
+        } else { // 否则令slow下一指向fast，再二者同时后移
+            slow->next = fast;
+            slow=slow->next;
+            fast = fast->next;
+        }
+    }
+    slow->next = NULL; // slow最后指向空
+    return;
+}
+
+// 4. 时间复杂度O(n)；空间复杂度O(1)
